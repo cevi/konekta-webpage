@@ -51,6 +51,11 @@ ENV NEXT_PUBLIC_ENABLE_OFFLINE_SUPPORT=${NEXT_PUBLIC_ENABLE_OFFLINE_SUPPORT}
 ARG NEXT_PUBLIC_ENABLED_LOCALES=de,fr
 ENV NEXT_PUBLIC_ENABLED_LOCALES=${NEXT_PUBLIC_ENABLED_LOCALES}
 
+# The website's menu: konekta uses the side menu, conveniat27 `top-nav`. Prerendered into every
+# page, so it must be available at build time.
+ARG NEXT_PUBLIC_NAVIGATION_MODE=side-nav
+ENV NEXT_PUBLIC_NAVIGATION_MODE=${NEXT_PUBLIC_NAVIGATION_MODE}
+
 # Install git and bash
 RUN apk add --no-cache git bash
 
