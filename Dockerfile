@@ -102,6 +102,10 @@ ENV HOSTNAME="0.0.0.0"
 ENV PORT=3000
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV TZ="Europe/Zurich"
+# The app shuts down by itself on SIGTERM (src/lib/server-shutdown.ts in conveniat-webpage): it
+# closes the chat streams and sends its last logs and traces. Without this, Next.js also reacts
+# to the signal and can exit before that is done.
+ENV NEXT_MANUAL_SIG_HANDLE=true
 
 # Uncomment the following line in case you want to disable telemetry during runtime.
 ENV NEXT_TELEMETRY_DISABLED 1
