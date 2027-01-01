@@ -14,7 +14,7 @@ services:
         - POSTHOG_API_KEY=${POSTHOG_API_KEY}
         - POSTHOG_PROJECT_ID=${POSTHOG_PROJECT_ID}
         - REPO_URL=https://github.com/cevi/conveniat-webpage
-        - BRANCH_NAME=dev
+        - BRANCH_NAME=${BRANCH_NAME:-main} # a branch or a tag
 
     deploy:
       replicas: 2

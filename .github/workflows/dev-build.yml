@@ -1,5 +1,9 @@
 on:
   workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch or tag of conveniat-webpage to build. Empty builds its latest release.
+        required: false
   repository_dispatch:
     types: [build-konekta-deployment-image]
 
@@ -19,6 +23,21 @@ jobs:
           registry: registry.cevi.tools
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # dev only gets the version of a release once main is merged back into it, which can be after
+      # this build has started. The tag always holds the released code and its version.
+      - name: 🔎 Pick the version to build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_REF: ${{ inputs.ref }}
+        run: |
+          ref="${REQUESTED_REF:-$(gh api repos/cevi/conveniat-webpage/releases/latest --jq .tag_name)}"
+          if [ -z "$ref" ]; then
+            echo "::error::conveniat-webpage has no release to build"
+            exit 1
+          fi
+          echo "Building conveniat-webpage $ref"
+          echo "BRANCH_NAME=$ref" >> "$GITHUB_ENV"
 
       - name: Build Docker Image
         env:
